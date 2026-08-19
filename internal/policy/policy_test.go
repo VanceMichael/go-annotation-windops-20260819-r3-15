@@ -153,6 +153,7 @@ func TestWorkStartRequiresIsolation(t *testing.T) {
 func TestWorkCompletionRequiresEvidence(t *testing.T) {
 	ctx := baseline()
 	ctx.Status = "awaiting_evidence"
+	check(t).allowed(EvaluateWorkOrderCanComplete(ctx))
 	ctx.Flags["torque_record"] = false
 	checkDenied(t, "evidence_incomplete").denied(EvaluateWorkOrderCanComplete(ctx))
 }

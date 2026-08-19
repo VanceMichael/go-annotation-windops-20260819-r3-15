@@ -12,7 +12,7 @@ func EvaluateWorkOrderCanComplete(ctx Context) (Result, error) {
 	if ctx.Status != "awaiting_evidence" {
 		return deny("work_state", "work must await evidence before completion"), nil
 	}
-	required := []string{"before_photo", "after_photo", "technician_signoff"}
+	required := []string{"before_photo", "after_photo", "torque_record", "technician_signoff"}
 	missing := []string{}
 	for _, key := range required {
 		if !ctx.Flags[key] {
